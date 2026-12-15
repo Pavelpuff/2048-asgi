@@ -1,0 +1,23 @@
+{% extends 'gameapp/base.html' %}
+
+{% block title %}Select Level - 2048 Studio{% endblock %}
+
+{% block content %}
+<div style="width: 100%; max-width: 900px;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; letter-spacing: -1px;">Select a Level</h2>
+
+    <!-- Grid container displaying all available levels -->
+    <div class="level-grid">
+        {% for level in levels %}
+            <!-- Interactive card for each level -->
+            <a href="{% url 'play_game' level.id %}" class="level-card">
+                <h3>{{ level.name }}</h3>
+                <p>Grid: {{ level.grid_size }}x{{ level.grid_size }} • Target: {{ level.target_score }}</p>
+            </a>
+        {% empty %}
+            <!-- Fallback message if database has no levels -->
+            <p>No levels configured. Please add them via Django Admin.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

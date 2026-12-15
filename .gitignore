@@ -1,0 +1,18 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Django / Local DB
+db.sqlite3
+db.sqlite3-journal
+.env
+
+# Node / TypeScript
+node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

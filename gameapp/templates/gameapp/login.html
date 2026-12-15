@@ -1,0 +1,20 @@
+{% extends 'gameapp/base.html' %}
+
+{% block title %}Login - 2048 Studio{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Welcome back</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <!-- Redirection link for new users -->
+    <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: var(--text-dark);">Sign up</a>
+    </p>
+</div>
+{% endblock %}

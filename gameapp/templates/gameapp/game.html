@@ -1,0 +1,52 @@
+{% extends 'gameapp/base.html' %}
+{% load static %}
+
+{% block title %}{{ level.name }} - 2048 Studio{% endblock %}
+
+{% block content %}
+<div class="game-layout">
+
+    <div class="game-core" style="width: 100%; max-width: 500px;">
+        <!-- Game Header -->
+        <div class="game-header-info" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <h2 style="margin: 0; font-size: 2rem;">{{ level.name }}</h2>
+                <p style="margin: 5px 0 0 0; color: var(--text-dark);">
+                    Target: <strong>{{ level.target_score }}</strong>
+                </p>
+            </div>
+            <div class="score-container" style="background: var(--bg-dark); padding: 10px 25px; border-radius: 5px; color: var(--text-light); text-align: center;">
+                <div style="font-size: 0.85rem; text-transform: uppercase; font-weight: bold;">Score</div>
+                <div id="score-display" style="font-size: 1.5rem; font-weight: bold;">0</div>
+            </div>
+        </div>
+
+        <!-- Main container for the grid -->
+        <div id="game-board" class="game-board"></div>
+
+        <!-- Button to return to level selection -->
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="{% url 'level_select' %}" class="btn-primary" style="text-decoration: none; display: inline-block;">Back to Levels</a>
+        </div>
+    </div>
+
+    <aside class="leaderboard">
+        <h3>Live Top 5</h3>
+        <ul id="leaderboard-list">
+            <li>Loading records...</li>
+        </ul>
+    </aside>
+
+</div>
+
+<script>
+    window.GAME_CONFIG = {
+        levelId: {{ level.id }},
+        gridSize: {{ level.grid_size }},
+        targetScore: {{ level.target_score }},
+        csrfToken: "{{ csrf_token }}"
+    };
+</script>
+
+<script type="module" src="{% static 'gameapp/js/game.js' %}"></script>
+{% endblock %}

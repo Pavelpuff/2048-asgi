@@ -1,0 +1,263 @@
+/* --- COLOR PALETTE (Based on screenshots) --- */
+:root {
+    --bg-light: #F4EFE6;
+    --bg-card: #EAE3D9;
+    --bg-dark: #181818;
+    --text-dark: #1A1A1A;
+    --text-light: #F4EFE6;
+    --accent: #D7CCC0;
+    --btn-hover: #2B2B2B;
+    --success: #4CAF50;
+
+}
+
+/* --- BASE STYLES --- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- LAYOUT --- */
+nav {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+nav .nav-links a,
+nav .nav-links button {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 1rem;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+footer {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 3rem 2rem;
+    text-align: left;
+}
+
+footer h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* --- AUTHENTICATION FORMS --- */
+.auth-container {
+    background-color: var(--bg-card);
+    padding: 3rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+
+.auth-container h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--bg-light);
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-hover);
+}
+
+/* --- LEVEL SELECTION --- */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 900px;
+}
+
+.level-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.level-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.level-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+}
+
+.level-card p {
+    margin: 0;
+    opacity: 0.7;
+}
+
+/* --- GAME ENGINE LAYOUT --- */
+.game-layout {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 900px;
+}
+
+.game-core {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stats-board {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.stat-box {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* --- GAME ENGINE LAYOUT --- */
+#game-board {
+    background: var(--bg-card);
+    padding: 15px !important;
+    border-radius: 12px;
+
+    display: inline-grid !important;
+    gap: 15px !important;
+
+    width: auto !important;
+    height: auto !important;
+}
+
+/* --- GAME TILES --- */
+.tile {
+    background: var(--bg-light);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+
+    width: 80px !important;
+    height: 80px !important;
+}
+
+.tile-2, .tile-4 { background: #EFE9DF; }
+.tile-8, .tile-16 { background: #E3D3C1; }
+.tile-32, .tile-64 { background: #D6BC9F; color: white; }
+.tile-high { background: var(--bg-dark); color: var(--text-light); }
+
+/* --- SSE LEADERBOARD --- */
+.leaderboard {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.leaderboard h3 {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Live pulsing indicator */
+.leaderboard h3::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+#leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#leaderboard-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+#leaderboard-list li:last-child {
+    border-bottom: none;
+}

@@ -1,0 +1,15 @@
+{% extends 'gameapp/base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Create an Account</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Register</button>
+    </form>
+    <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+        Already have an account? <a href="{% url 'login' %}" style="color: var(--text-dark);">Log in</a>
+    </p>
+</div>
+{% endblock %}
